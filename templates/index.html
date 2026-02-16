@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Search</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        input { padding: 8px; }
+        button { padding: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Search for a Book</h1>
+    <form method="POST">
+        <input type="text" name="book_name" placeholder="Enter book name">
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Results:</h2>
+    <ul>
+        <table>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Date</th>
+            <th>Publisher</th>
+            {% for book in books %}
+                <tr>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author_name[0] }}</td>
+                    <td>{{ book.first_publish_date }}</td>
+                    <td>{{ book.publisher[0] }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </ul>
+</body>
+</html>

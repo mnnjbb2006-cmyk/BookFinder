@@ -24,9 +24,11 @@ def index():
                 cover_url = f"https://covers.openlibrary.org/b/id/{cover_i}-M.jpg" if cover_i else None
                 books.append([
                     book.get("title", "Unknown"),
-                    book.get("author_name", [])[0] if len(book.get("author_name", [])) > 0 else "Unknown",
+                    book.get("author_name", [])[0] if len(
+                        book.get("author_name", [])) > 0 else "Unknown",
                     book.get("first_publish_year", "Unknown"),
-                    book.get("publisher", [])[0] if isinstance(book.get("publisher"), list) and len(book.get("publisher", [])) > 0 else (book.get("publisher", "Unknown") if not isinstance(book.get("publisher"), list) else "Unknown"),
+                    book.get("publisher", [])[0] if isinstance(book.get("publisher"), list) and len(book.get("publisher", [])) > 0 else (
+                        book.get("publisher", "Unknown") if not isinstance(book.get("publisher"), list) else "Unknown"),
                     cover_url
                 ])
             return render_template("index.html", books=books)

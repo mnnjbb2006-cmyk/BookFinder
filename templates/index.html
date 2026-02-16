@@ -207,11 +207,13 @@
                 font-size: 14px;
             }
 
-            th, td {
+            th,
+            td {
                 padding: 10px;
             }
 
-            .book-cover, .no-cover {
+            .book-cover,
+            .no-cover {
                 width: 60px;
                 height: 90px;
             }
@@ -223,7 +225,7 @@
     <div class="container">
         <h1>📚 Book Search</h1>
         <p class="subtitle">Find your next great read</p>
-        
+
         <form method="POST">
             <input type="text" name="book_name" placeholder="Enter book name..." required>
             <button type="submit">Search</button>
@@ -246,7 +248,8 @@
                     <tr>
                         <td>
                             {% if book[4] %}
-                            <img src="{{ book[4] }}" alt="Cover for {{ book[0] }}" class="book-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <img src="{{ book[4] }}" alt="Cover for {{ book[0] }}" class="book-cover"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             <div class="no-cover" style="display: none;">No Cover</div>
                             {% else %}
                             <div class="no-cover">No Cover</div>

@@ -17,11 +17,16 @@ def index():
                 "https://openlibrary.org/search.json", params=params, headers=header)
             response.raise_for_status()
             data = response.json()
-            books = data.get("docs", [])
-        except Exception as e:
+            Books = data.get("docs", [])
             books = []
-        return render_template("index.html", books=books)
+            for book in Books:
+                books.append([book.get("title", "Unkown"), book.get("author_name", [])[0] if len(book.get("author_name", [])) > 0 else "Unkown", book.get(
+                    "first_publish_year", "Unkown"), book.get("author_name", [])[0] if len(book.get("author_name", [])) > 0 else "Unkown"])
+            return render_template("index.html", books=books)
+        except Exception as e:
+            print(f"Error: {e}")
     return render_template("index.html", books=[])
+
 
 if __name__ == "__main__":
     app.run(debug=True)

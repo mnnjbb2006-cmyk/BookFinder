@@ -138,6 +138,37 @@
             color: #555;
         }
 
+        .book-cover {
+            width: 80px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease;
+        }
+
+        .book-cover:hover {
+            transform: scale(1.05);
+        }
+
+        .no-cover {
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 12px;
+            text-align: center;
+            padding: 10px;
+        }
+
+        td:first-child {
+            width: 100px;
+        }
+
         tr:hover {
             background-color: #f8f9ff;
             transition: background-color 0.2s ease;
@@ -179,6 +210,11 @@
             th, td {
                 padding: 10px;
             }
+
+            .book-cover, .no-cover {
+                width: 60px;
+                height: 90px;
+            }
         }
     </style>
 </head>
@@ -198,6 +234,7 @@
             <table>
                 <thead>
                     <tr>
+                        <th>Cover</th>
                         <th>Title</th>
                         <th>Author</th>
                         <th>Date</th>
@@ -207,6 +244,14 @@
                 <tbody>
                     {% for book in books %}
                     <tr>
+                        <td>
+                            {% if book[4] %}
+                            <img src="{{ book[4] }}" alt="Cover for {{ book[0] }}" class="book-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="no-cover" style="display: none;">No Cover</div>
+                            {% else %}
+                            <div class="no-cover">No Cover</div>
+                            {% endif %}
+                        </td>
                         <td>{{book[0]}}</td>
                         <td>{{book[1]}}</td>
                         <td>{{book[2]}}</td>
